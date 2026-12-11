@@ -25,6 +25,9 @@
 
 ## My rules (add 3 to 5 of your own)
 Write rules about HOW AI should work, not new features.
--
--
--
+- Ek task, ek waqt: sirf current task par kaam karun; changes ka short summary aur exact check bataun; aap ke confirm ke baad agla task shuru karun.
+- Spec pehle, code baad me: behavior/message decide hone par pehle `spec.md`, `plan.md`, `tasks.md` update hon; rule clear na ho to guess na karun.
+- Logic/UI alag rakhoon: `logic.js` me sirf rules (no DOM, no localStorage); `ui.js`/`index.html` me UI aur storage. Sirf zaroori files touch karun.
+- Kam aur safe changes: extra library/feature/refactor na karun; existing test files (`test-tool.js`, `tests.html`, `tests.js` ke T1–T8) change na karun.
+- Confusion par ruk jaun: requirement ya expected message ambiguous ho to code se pehle aap se poochun.
+
