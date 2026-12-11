@@ -1,8 +1,95 @@
 <!DOCTYPE html>
 <html lang="en">
-<head><meta charset="utf-8"><title>Clinic Tokens</title></head>
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Clinic Tokens</title>
+  <link rel="stylesheet" href="styles.css">
+</head>
 <body>
-  <h1>Clinic Tokens</h1>
-  <p>Not built yet. Write the specs first.</p>
+  <div class="page">
+    <header class="topbar">
+      <div class="brand">
+        <span class="brand-mark" aria-hidden="true">+</span>
+        <div>
+          <h1>City Clinic</h1>
+          <p class="muted">Patient token counter</p>
+        </div>
+      </div>
+      <p class="today" id="today"></p>
+    </header>
+
+    <section class="hero" aria-label="Counter status">
+      <div class="now-serving card">
+        <p class="label">Now serving</p>
+        <p class="big-number" id="now-serving">--</p>
+        <p class="muted small">Please keep your token ready</p>
+      </div>
+
+      <div class="stats">
+        <div class="stat card">
+          <p class="label">Waiting</p>
+          <p class="stat-number" id="stat-waiting">0</p>
+        </div>
+        <div class="stat card">
+          <p class="label">Called</p>
+          <p class="stat-number" id="stat-called">0</p>
+        </div>
+        <div class="stat card">
+          <p class="label">Cancelled</p>
+          <p class="stat-number" id="stat-cancelled">0</p>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <h2>Book a token</h2>
+      <form id="book-form" novalidate>
+        <div class="fields">
+          <div class="field">
+            <label for="name">Patient name</label>
+            <input id="name" name="name" type="text" autocomplete="name" placeholder="Full name">
+          </div>
+          <div class="field">
+            <label for="phone">Phone number</label>
+            <input id="phone" name="phone" type="text" inputmode="numeric" autocomplete="tel" placeholder="0325-9876555">
+          </div>
+        </div>
+        <div class="actions">
+          <button id="book-btn" class="btn primary" type="submit">Book token</button>
+          <button id="call-next" class="btn ghost" type="button">Call next</button>
+        </div>
+      </form>
+      <p id="message" class="message" role="status" aria-live="polite"></p>
+    </section>
+
+    <section class="card">
+      <div class="list-head">
+        <h2>Today's tokens</h2>
+      </div>
+      <p id="empty" class="empty">No tokens yet. Book the first patient above.</p>
+      <div class="table-wrap">
+        <table id="token-table" hidden>
+          <thead>
+            <tr>
+              <th>Token</th>
+              <th>Name</th>
+              <th>Phone</th>
+              <th>Status</th>
+              <th class="right">Action</th>
+            </tr>
+          </thead>
+          <tbody id="token-rows"></tbody>
+        </table>
+      </div>
+    </section>
+
+    <footer class="footer muted small">
+      One day counter. Data is saved in this browser only.
+    </footer>
+  </div>
+
+  <script src="logic.js"></script>
+  <script src="ui.js"></script>
 </body>
 </html>

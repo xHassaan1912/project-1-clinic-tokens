@@ -12,7 +12,7 @@ Small clinic ke liye simple one-day token page banana hai. Is se patients ko tok
 
 ## Rules
 (Use the same numbers as client-brief.md.)
-- R1: Booking ke liye name aur phone zaroori hain. Name khali/sirf spaces nahi ho sakta. Phone sirf digits me hoga, `03` se start hoga, aur total 11 digits hoga (na kam, na zyada; space/dash allow nahi). Name/phone save se pehle trim honge. Tokens 1 se start honge aur har booking par +1 (number kabhi reuse nahi hoga).
+- R1: Booking ke liye name aur phone zaroori hain. Name khali/sirf spaces nahi ho sakta. Phone ka format: `03` + 2 digits + `-` + 1 se 7 digits, jaise `0325-9876555` (dash lazmi hai, space allow nahi). Name/phone save se pehle trim honge. Tokens 1 se start honge aur har booking par +1 (number kabhi reuse nahi hoga).
 - R2: Ek phone number ke do waiting tokens nahi ho sakte. Jab us phone ka token called ya cancelled ho jaye, tab wahi phone dobara book kar sakta hai.
 - R3: Daily limit 20 non-cancelled patients (waiting + called) hai. Cancelled tokens count nahi hote. 20 ke baad booking refuse hogi aur message: `aj ke patients token khatam hogae hai ab kal appointment ke lie try karen thank you`.
 - R4: Sirf waiting token cancel ho sakta hai. Cancelled token number dobara use nahi hoga.
@@ -23,7 +23,7 @@ Small clinic ke liye simple one-day token page banana hai. Is se patients ko tok
 ## Edge cases
 (What can go wrong? What should the app do then?)
 - Khali name / sirf spaces: refuse, clear message, koi token create na ho.
-- Invalid phone (03 se start na ho, 11 digits na hon, ya digits ke ilawa kuch): refuse, clear message.
+- Invalid phone (`03XX-XXXXXXX` pattern match na kare: 03 se start na ho, dash na ho, dash ke baad 1–7 digits na hon): refuse, clear message.
 - Same phone ka waiting token already mojood: refuse, clear message, duplicate waiting token na bane.
 - Limit 20 poori (non-cancelled): refuse, data unchanged, exact limit message dikhaye.
 - Ghalat token number cancel karna ya non-waiting (called/cancelled) cancel karna: refuse, clear message, status/number change na ho.
@@ -39,3 +39,5 @@ Small clinic ke liye simple one-day token page banana hai. Is se patients ko tok
 
 ## Change log
 - Version 1: first version (initial spec based on client brief + discussion).
+- Version 2: phone format change — ab `03` + 2 digits + `-` + 7 digits, jaise `0325-9876555` (pehle sirf 11 digits, dash nahi).
+- Version 3: dash ke baad digits ki tadaad 1 se 7 kar di (tests ke phone `0300-1` jaisay bhi valid hon).

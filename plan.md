@@ -5,7 +5,7 @@
 - `index.html`: Simple page structure (booking form: name/phone, buttons: Book/Call Next, message area, tokens list). Normal script tags se `logic.js` phir `ui.js` load karega.
 - `ui.js`: DOM events handle karega, `logic.js` ke functions call karega, messages/list render karega, aur state localStorage me save/load karega.
 - `logic.js`: Sirf business rules. DOM/localStorage ko touch nahi karega. Tests ke required function names expose karega.
-- `styles.css` (optional, simple): Basic readable layout only.
+- `styles.css`: page design — token-counter style (bara "now serving" number, stats, status badges, cards, mobile-friendly).
 - `spec.md`, `plan.md`, `tasks.md`: Kaam ka scope/steps/decisions.
 - Test files (`test-tool.js`, `tests.html`, `tests.js`): existing, change nahi honge.
 
@@ -18,13 +18,14 @@
 - `tokens[]`: har booking ka record `{ token, name, phone, status }`.
 - `status`: `"waiting" | "called" | "cancelled"`.
 - UI load par localStorage se read karega aur `createClinic({ tokens: savedTokens, limit: 20 })` ko dega. Har successful state change ke baad naya state save hoga.
+- "Now serving" ke liye koi extra save nahi: UI sab se bada `called` token dikhata hai (callNext lowest waiting leta hai, is liye latest called = highest called).
 
 ## Functions
 (Which function follows which rule?)
 - `createClinic({ limit = 20, tokens = [] })` -> clinic object return karega (R1, R3 state setup, R7 ke liye saved tokens accept).
   - internal state: token list + nextToken (max existing token + 1).
   - `book({ name, phone })` (R1,R2,R3,R4 number rule,R6):
-    - trim name/phone; validate name non-empty, phone `/^03\d{9}$/`.
+    - trim name/phone; validate name non-empty, phone `/^03\d{2}-\d{1,7}$/` (jaise `0325-9876555`).
     - duplicate waiting phone check.
     - non-cancelled count < limit check; fail par exact limit message.
     - pass ho to token create (`waiting`), nextToken++.
