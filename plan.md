@@ -3,7 +3,7 @@
 ## Files
 (What does each file do?)
 - `index.html`: Simple page structure (booking form: name/phone, buttons: Book/Call Next, message area, tokens list). Normal script tags se `logic.js` phir `ui.js` load karega.
-- `ui.js`: DOM events handle karega, `logic.js` ke functions call karega, messages/list render karega, aur state localStorage me save/load karega.
+- `ui.js`: DOM events handle karega, `logic.js` ke functions call karega, messages/list render karega, state localStorage me save/load karega, aur phone input par auto-dash format karega (R9).
 - `logic.js`: Sirf business rules. DOM/localStorage ko touch nahi karega. Tests ke required function names expose karega.
 - `styles.css`: page design — token-counter style (bara "now serving" number, stats, status badges, cards, mobile-friendly).
 - `spec.md`, `plan.md`, `tasks.md`: Kaam ka scope/steps/decisions.
@@ -25,7 +25,11 @@
 - `createClinic({ limit = 20, tokens = [] })` -> clinic object return karega (R1, R3 state setup, R7 ke liye saved tokens accept).
   - internal state: token list + nextToken (max existing token + 1).
   - `book({ name, phone })` (R1,R2,R3,R4 number rule,R6):
-    - trim name/phone; validate name non-empty, phone `/^03\d{2}-\d{1,7}$/` (jaise `0325-9876555`).
+    - trim name/phone; validate name non-empty.
+    - phone validation (R1, R8):
+      - agar `0` se start ho: pattern `/^03\d{2}-\d{1,7}$/` (jaise `0325-0000000`).
+      - agar `92` se start ho: pattern `/^923\d{2}-\d{1,7}$/` (jaise `92325-0000000`).
+      - in dono ke ilawa ya invalid format par refuse with clear message.
     - duplicate waiting phone check.
     - non-cancelled count < limit check; fail par exact limit message.
     - pass ho to token create (`waiting`), nextToken++.

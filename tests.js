@@ -29,4 +29,16 @@ test("T8 (R6) Nobody waiting gives a clear message", () => {
 });
 
 // MY TESTS (write these after the client change)
-// test("T9 (R8) ...", () => { ... });
+test("T9 (R8) Phone starting with 92 format is accepted", () => {
+  const c = createClinic({});
+  const r = c.book({ name: "Intl Patient", phone: "92325-0000000" });
+  accepted(r, "92 phone format");
+  equal(r.token, 1, "Token");
+});
+
+test("T10 (R8) Phone starting with invalid prefix is refused", () => {
+  const c = createClinic({});
+  refused(c.book({ name: "Invalid Prefix", phone: "12345-0000000" }), "Invalid prefix");
+  refused(c.book({ name: "Bad 92 format", phone: "9200-1" }), "Bad 92 structure");
+  refused(c.book({ name: "Bad 0 format", phone: "0425-0000000" }), "Bad 0 structure");
+});

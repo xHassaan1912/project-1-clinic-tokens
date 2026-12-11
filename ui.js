@@ -110,6 +110,28 @@ function renderTokens() {
   els.table.hidden = !hasTokens;
 }
 
+function handlePhoneInput(event) {
+  var input = event.target;
+  var val = input.value;
+  var digits = val.replace(/\D/g, "");
+
+  if (digits.indexOf("0") === 0) {
+    if (digits.length <= 4) {
+      input.value = digits;
+    } else {
+      input.value = digits.slice(0, 4) + "-" + digits.slice(4, 11);
+    }
+  } else if (digits.indexOf("92") === 0) {
+    if (digits.length <= 5) {
+      input.value = digits;
+    } else {
+      input.value = digits.slice(0, 5) + "-" + digits.slice(5, 12);
+    }
+  } else {
+    input.value = digits.slice(0, 12);
+  }
+}
+
 function handleBook(event) {
   event.preventDefault();
   clearMessage();
@@ -180,6 +202,7 @@ function init() {
   clinic = createClinic({ limit: DAILY_LIMIT, tokens: loadSavedTokens() });
 
   els.form.addEventListener("submit", handleBook);
+  els.phone.addEventListener("input", handlePhoneInput);
   els.callNext.addEventListener("click", handleCallNext);
   els.rows.addEventListener("click", handleCancel);
 

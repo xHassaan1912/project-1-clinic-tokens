@@ -32,9 +32,22 @@ function createClinic(options) {
     if (!name) {
       return { ok: false, error: "Name is required." };
     }
-    if (!/^03\d{2}-\d{1,7}$/.test(phone)) {
-      return { ok: false, error: "Phone must look like 0325-9876555 (03, 2 digits, dash, 1-7 digits)." };
+    // R1, R8: Phone prefix check (0 -> 03XX-XXXXXXX, 92 -> 923XX-XXXXXXX)
+    var isValid0 = /^03\d{2}-\d{1,7}$/.test(phone);
+    var isValid92 = /^923\d{2}-\d{1,7}$/.test(phone);
+
+    if (phone.indexOf("0") === 0) {
+      if (!isValid0) {
+        return { ok: false, error: "Phone starting with 0 must match 03XX-XXXXXXX format." };
+      }
+    } else if (phone.indexOf("92") === 0) {
+      if (!isValid92) {
+        return { ok: false, error: "Phone starting with 92 must match 923XX-XXXXXXX format." };
+      }
+    } else {
+      return { ok: false, error: "Phone must start with 0 (e.g. 0325-0000000) or 92 (e.g. 92325-0000000)." };
     }
+
     var hasWaiting = tokens.some(function (t) {
       return t.phone === phone && t.status === "waiting";
     });
